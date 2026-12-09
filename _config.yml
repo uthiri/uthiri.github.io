@@ -1,0 +1,33 @@
+title: உதிரி
+description: தமிழ்க் கவிதைகள்
+author: Kalyanakannan
+lang: ta
+
+url: https://uthiri.github.io
+baseurl: ""
+
+license:
+  name: CC BY-NC-ND 4.0
+  url: https://creativecommons.org/licenses/by-nc-nd/4.0/
+
+# Each file in _poems/ becomes a page at /poems/<file-name>/
+collections:
+  poems:
+    output: true
+    permalink: /poems/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: poems
+    values:
+      layout: poem
+
+plugins:
+  - jekyll-seo-tag
+
+tamil_months: [ஜனவரி, பிப்ரவரி, மார்ச், ஏப்ரல், மே, ஜூன், ஜூலை, ஆகஸ்ட், செப்டம்பர், அக்டோபர், நவம்பர், டிசம்பர்]
+
+exclude:
+  - readme.md
+  - LICENSE

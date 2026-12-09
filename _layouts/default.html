@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500&family=Noto+Serif+Tamil:wght@400;600&display=swap">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+  {% seo %}
+</head>
+<body>
+  {% unless page.url == "/" %}
+  <header class="site-header">
+    <a class="site-title" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+  </header>
+  {% endunless %}
+
+  <main>
+    {{ content }}
+  </main>
+
+  <footer class="site-footer">
+    {%- assign year = site.time | date: "%Y" -%}
+    <p>© 2026{% if year != "2026" %}–{{ year }}{% endif %} {{ site.author }} · <a rel="license" href="{{ site.license.url }}">{{ site.license.name }}</a></p>
+    <p>பெயர் குறிப்பிட்டு, வணிக நோக்கமின்றி, மாற்றமின்றிப் பகிரலாம்.</p>
+  </footer>
+</body>
+</html>

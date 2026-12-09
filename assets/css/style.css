@@ -1,0 +1,121 @@
+:root {
+  --bg: #fbf8f3;
+  --text: #2b2622;
+  --muted: #74695f;
+  --accent: #9c3d2e;
+  --rule: #e6ded3;
+  --serif: "Noto Serif Tamil", Georgia, serif;
+  --sans: "Noto Sans Tamil", system-ui, sans-serif;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1c1a18;
+    --text: #e8e2da;
+    --muted: #a39a90;
+    --accent: #e0937a;
+    --rule: #3a3531;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  max-width: 38rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 3rem;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  -webkit-text-size-adjust: 100%;
+}
+
+a {
+  color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+/* Header */
+.site-header { margin-bottom: 3rem; }
+.site-title {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 1.25rem;
+  color: var(--text);
+  text-decoration: none;
+}
+
+/* Home */
+.intro { margin-bottom: 2.5rem; }
+.intro h1 {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 2.5rem;
+  line-height: 1.4;
+}
+.intro p { margin: 0.25rem 0 0; color: var(--muted); }
+
+.poem-list { list-style: none; margin: 0; padding: 0; }
+.poem-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+.poem-list a {
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  color: var(--text);
+  text-decoration: none;
+}
+.poem-list a:hover { color: var(--accent); }
+.poem-list time,
+.poem-date {
+  color: var(--muted);
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+.empty { color: var(--muted); }
+
+/* Poem */
+.poem-title {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 1.9rem;
+  line-height: 1.5;
+}
+.poem-date { margin: 0.25rem 0 2.25rem; }
+
+.poem-body {
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  line-height: 2;
+}
+/* Keep the poem's own line breaks: each line in the Markdown file stays a line. */
+.poem-body p {
+  margin: 0 0 1.6em;
+  white-space: pre-line;
+}
+
+.poem-nav { margin-top: 3rem; font-size: 0.95rem; }
+.poem-nav a { text-decoration: none; }
+
+/* Footer */
+.site-footer {
+  margin-top: 4rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.7;
+}
+.site-footer p { margin: 0.2rem 0; }
+.site-footer a { color: inherit; }

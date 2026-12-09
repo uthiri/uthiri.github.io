@@ -1,0 +1,15 @@
+---
+layout: default
+---
+<article class="poem">
+  <h1 class="poem-title">{{ page.title }}</h1>
+  <p class="poem-date">{% include date.html date=page.date %}</p>
+
+  <div class="poem-body">
+    {{ content }}
+  </div>
+
+  <nav class="poem-nav">
+    <a href="{{ '/' | relative_url }}">← அனைத்துக் கவிதைகள்</a>
+  </nav>
+</article>

@@ -1,0 +1,22 @@
+---
+layout: default
+---
+{% assign poems = site.poems | sort: "date" | reverse %}
+
+<section class="intro">
+  <h1>{{ site.title }}</h1>
+  <p>{{ site.description }}</p>
+</section>
+
+{% if poems.size > 0 %}
+<ul class="poem-list">
+  {% for poem in poems %}
+  <li>
+    <a href="{{ poem.url | relative_url }}">{{ poem.title }}</a>
+    {% include date.html date=poem.date %}
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p class="empty">கவிதைகள் விரைவில்…</p>
+{% endif %}
