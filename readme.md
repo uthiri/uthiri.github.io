@@ -4,6 +4,8 @@
 
 **வாசிக்க / Read:** <https://uthiri.github.io/>
 
+இது என் தனிப்பட்ட கவிதைத் தொகுப்பு; பங்களிப்புகள் ஏற்கப்படுவதில்லை. This is a personal collection, and contributions aren't accepted.
+
 ## புதிய கவிதை / Adding a poem
 
 Add a Markdown file to `_poems/`. The file name becomes the page's URL, so use Latin letters (`_poems/mazhai.md` → `/poems/mazhai/`).
