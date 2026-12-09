@@ -12,6 +12,7 @@ Add a Markdown file to `_poems/`. The file name becomes the page's URL, so use L
 ---
 title: மழை
 date: 2026-12-09
+tags: [இயற்கை, நினைவு]
 ---
 
 முதல் வரி
@@ -27,6 +28,8 @@ Put each line of the poem on its own line, and leave a blank line between stanza
 To sign a poem, end it with a line of its own that starts with a dash, like `- உங்கள் பெயர்` above. It's shown smaller, as the signature.
 
 The home page lists poems newest first, sorted by `date`, with each poem's first two lines.
+
+`tags` is optional. Write tags as a list in square brackets, separated by commas, and spell each tag the same way every time. A poem's tags appear at the end of the poem. Every tag in use is listed on the home page and on `/tags/`, which groups the poems by tag.
 
 ## GitHub Pages
 

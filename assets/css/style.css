@@ -75,6 +75,22 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .empty { color: var(--muted); }
 .home-footer { margin-top: auto; padding: 40px 0 32px; }
 
+/* ---------- Tags ---------- */
+.tag-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.tag {
+  display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px;
+  border: 1px solid var(--rule); border-radius: 999px;
+  font-size: .875rem; color: var(--muted); text-decoration: none;
+}
+.tag:hover { color: var(--ink); border-color: var(--muted); }
+.home-tags { margin-bottom: 8px; }
+
+.tag-section { margin-top: 40px; scroll-margin-top: 24px; }
+.tag-heading { margin: 0 0 4px; font-size: 1rem; font-weight: 600; color: var(--accent); }
+.tag-section:target .tag-heading { text-decoration: underline; text-underline-offset: .3em; }
+.poem-list.compact a { padding: 14px 0; }
+.poem-list.compact .poem-list-title { font-size: 1.25rem; }
+
 /* ---------- Poem: top bar and reading tools ---------- */
 .topbar { border-bottom: 1px solid var(--rule); }
 .topbar-inner { max-width: 1080px; margin: 0 auto; padding: 12px 32px; display: flex; align-items: center; gap: 16px; }
@@ -109,7 +125,8 @@ html:not([data-theme]) .poem-actions { display: none; }
 }
 .back-link:hover { color: var(--ink); }
 .poem-date { margin: 32px 0 0; font-size: .875rem; color: var(--muted); }
-.poem-title { margin: 6px 0 0; font-family: var(--serif); font-weight: 600; font-size: 3.5rem; line-height: 1.3; }
+.poem-title { margin: 6px 0 0; font-family: var(--serif); font-weight: 600; font-size: 2.5rem; line-height: 1.4; }
+.back-link + .poem-title { margin-top: 24px; }
 .poem-meta { margin: 10px 0 0; font-size: .875rem; color: var(--muted); }
 
 /* ---------- Poem: body ---------- */
@@ -174,10 +191,10 @@ html:not([data-theme]) .poem-actions { display: none; }
   .topbar-inner { padding: 6px 8px; gap: 2px; }
   .back-icon { display: inline-flex; width: 44px; height: 44px; align-items: center; justify-content: center; }
   .wordmark { font-size: 1.125rem; }
-  .back-link { display: none; }
+  .poem-page .back-link { display: none; } /* the top bar has a back button */
 
   .poem-date { margin-top: 0; font-size: .8125rem; }
-  .poem-title { margin-top: 4px; font-size: 2.25rem; line-height: 1.35; }
+  .poem-title { margin-top: 4px; font-size: 1.875rem; line-height: 1.4; }
   .poem-meta { margin-top: 6px; font-size: .8125rem; }
   .accent-rule { width: 40px; margin: 28px 0 32px; }
   .poem-body p { margin-bottom: 1.5em; }

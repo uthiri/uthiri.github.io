@@ -1,0 +1,52 @@
+---
+layout: default
+title: குறிச்சொற்கள்
+permalink: /tags/
+---
+{%- assign poems = site.poems | sort: "date" | reverse -%}
+{%- assign all_tags = "" | split: "" -%}
+{%- for poem in poems -%}
+  {%- if poem.tags -%}{%- assign all_tags = all_tags | concat: poem.tags -%}{%- endif -%}
+{%- endfor -%}
+{%- assign all_tags = all_tags | uniq | sort -%}
+
+<main class="page home">
+  <a class="back-link" href="{{ '/' | relative_url }}">
+    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>
+    அனைத்துக் கவிதைகள்
+  </a>
+  <h1 class="poem-title">குறிச்சொற்கள்</h1>
+  <div class="accent-rule" aria-hidden="true"></div>
+
+  {% if all_tags.size > 0 %}
+  <ul class="tag-list" aria-label="குறிச்சொற்கள்">
+    {% for tag in all_tags %}
+    <li><a class="tag" href="#{{ tag | slugify }}">{{ tag }}</a></li>
+    {% endfor %}
+  </ul>
+
+  {% for tag in all_tags %}
+  <section class="tag-section" id="{{ tag | slugify }}">
+    <h2 class="tag-heading">{{ tag }}</h2>
+    <ul class="poem-list compact">
+      {% for poem in poems %}
+      {% if poem.tags contains tag %}
+      <li>
+        <a href="{{ poem.url | relative_url }}">
+          <span class="poem-list-title">{{ poem.title }}</span>
+          <span class="poem-list-date">{% include date.html date=poem.date %}</span>
+        </a>
+      </li>
+      {% endif %}
+      {% endfor %}
+    </ul>
+  </section>
+  {% endfor %}
+  {% else %}
+  <p class="empty">இன்னும் குறிச்சொற்கள் இல்லை.</p>
+  {% endif %}
+
+  <footer class="home-footer">
+    {% include license.html %}
+  </footer>
+</main>
