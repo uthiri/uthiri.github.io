@@ -31,6 +31,22 @@ The home page lists poems newest first, sorted by `date`, with each poem's first
 
 `tags` is optional. Write tags as a list in square brackets, separated by commas, and spell each tag the same way every time. A poem's tags appear at the end of the poem. Every tag in use is listed on the home page and on `/tags/`, which groups the poems by tag.
 
+### படம் / Image (optional)
+
+Put the picture in `assets/images/` and add it to the front matter:
+
+```yaml
+image: /assets/images/mazhai.jpg
+image_alt: ஜன்னல் கண்ணாடியில் மழைத்துளிகள்
+image_credit: கல்யாணகண்ணன் படிவாசு
+```
+
+- `image`: the picture shows between the title and the poem, as a small thumbnail on the home page, and as the preview when the poem's link is shared (WhatsApp, X and others).
+- `image_alt`: a short description of the picture, for readers who use screen readers.
+- `image_credit` (optional): shown under the picture as "படம்: …".
+
+Use a JPG or WebP about 1600 px wide and under 300 KB. The CC BY-NC-ND licence covers your poems; a picture by someone else stays under its own terms, so get permission and credit them.
+
 ## GitHub Pages
 
 The site is built by GitHub Pages' built-in Jekyll, so no build workflow is needed. It lives in the repo `uthiri/uthiri.github.io`, owned by the free GitHub organization `uthiri`. That is what gives it the address `uthiri.github.io`. To turn it on once:

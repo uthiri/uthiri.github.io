@@ -33,8 +33,10 @@ permalink: /tags/
       {% if poem.tags contains tag %}
       <li>
         <a href="{{ poem.url | relative_url }}">
-          <span class="poem-list-title">{{ poem.title }}</span>
-          <span class="poem-list-date">{% include date.html date=poem.date %}</span>
+          <span class="poem-list-text">
+            <span class="poem-list-title">{{ poem.title }}</span>
+            <span class="poem-list-date">{% include date.html date=poem.date %}</span>
+          </span>
         </a>
       </li>
       {% endif %}

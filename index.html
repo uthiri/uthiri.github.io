@@ -30,9 +30,12 @@ layout: default
     {%- assign first = poem.content | split: "</p>" | first | replace: "<p>", "" | replace: "<br />", "" | strip | split: nl -%}
     <li>
       <a href="{{ poem.url | relative_url }}">
-        <span class="poem-list-date">{% include date.html date=poem.date %}</span>
-        <span class="poem-list-title">{{ poem.title }}</span>
-        <span class="poem-list-preview">{{ first[0] | strip }}{% if first[1] %}<br>{{ first[1] | strip }}{% endif %}…</span>
+        <span class="poem-list-text">
+          <span class="poem-list-date">{% include date.html date=poem.date %}</span>
+          <span class="poem-list-title">{{ poem.title }}</span>
+          <span class="poem-list-preview">{{ first[0] | strip }}{% if first[1] %}<br>{{ first[1] | strip }}{% endif %}…</span>
+        </span>
+        {% if poem.image %}<img class="poem-list-thumb" src="{{ poem.image | relative_url }}" alt="" loading="lazy" decoding="async">{% endif %}
       </a>
     </li>
     {% endfor %}

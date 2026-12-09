@@ -79,7 +79,14 @@ layout: default
   <p class="poem-date">{% include date.html date=page.date %}</p>
   <h1 class="poem-title">{{ page.title }}</h1>
   <p class="poem-meta">{{ stanza_count }} {% if stanza_count == 1 %}பத்தி{% else %}பத்திகள்{% endif %} · {{ line_count }} {% if line_count == 1 %}வரி{% else %}வரிகள்{% endif %}</p>
+  {% if page.image %}
+  <figure class="poem-figure">
+    <img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | escape }}" decoding="async">
+    {% if page.image_credit %}<figcaption>படம்: {{ page.image_credit }}</figcaption>{% endif %}
+  </figure>
+  {% else %}
   <div class="accent-rule" aria-hidden="true"></div>
+  {% endif %}
 
   <article class="poem-body">
     {{ poem_html }}

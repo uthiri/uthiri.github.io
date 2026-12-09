@@ -67,7 +67,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 .poem-list { list-style: none; margin: 0; padding: 0; }
 .poem-list li { border-bottom: 1px solid var(--rule); }
-.poem-list a { display: flex; flex-direction: column; gap: 4px; padding: 20px 0; text-decoration: none; }
+.poem-list a { display: flex; align-items: flex-start; gap: 16px; padding: 20px 0; text-decoration: none; }
+.poem-list-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.poem-list-thumb { flex: none; width: 88px; height: 88px; margin-top: 4px; object-fit: cover; border-radius: 10px; }
 .poem-list-date { font-size: .8125rem; color: var(--muted); }
 .poem-list-title { font-family: var(--serif); font-weight: 600; font-size: 1.5rem; line-height: 1.5; }
 .poem-list a:hover .poem-list-title { color: var(--accent); }
@@ -128,6 +130,17 @@ html:not([data-theme]) .poem-actions { display: none; }
 .poem-title { margin: 6px 0 0; font-family: var(--serif); font-weight: 600; font-size: 2.5rem; line-height: 1.4; }
 .back-link + .poem-title { margin-top: 24px; }
 .poem-meta { margin: 10px 0 0; font-size: .875rem; color: var(--muted); }
+
+/* ---------- Poem: optional image ---------- */
+.poem-figure { margin: 36px 0 48px; }
+.poem-figure img {
+  display: block; width: auto; height: auto; max-width: 100%; max-height: 75vh;
+  margin: 0 auto; border-radius: 12px;
+}
+.poem-figure figcaption { margin-top: 10px; font-size: .8125rem; color: var(--muted); text-align: center; }
+/* Soften bright pictures for night reading. */
+html[data-theme="night"] .poem-figure img,
+html[data-theme="night"] .poem-list-thumb { filter: brightness(.85); }
 
 /* ---------- Poem: body ---------- */
 .poem-body {
@@ -197,6 +210,8 @@ html:not([data-theme]) .poem-actions { display: none; }
   .poem-title { margin-top: 4px; font-size: 1.875rem; line-height: 1.4; }
   .poem-meta { margin-top: 6px; font-size: .8125rem; }
   .accent-rule { width: 40px; margin: 28px 0 32px; }
+  .poem-figure { margin: 28px 0 32px; }
+  .poem-list-thumb { width: 72px; height: 72px; }
   .poem-body p { margin-bottom: 1.5em; }
   .ln { padding-left: 1.4em; text-indent: -1.4em; }
   .poem-end { margin-top: 48px; padding-top: 24px; }
