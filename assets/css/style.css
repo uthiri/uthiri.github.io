@@ -104,6 +104,9 @@ a {
   margin: 0 0 1.6em;
   white-space: pre-line;
 }
+/* Lines ending in two spaces also produce a <br>; pre-line already breaks there,
+   so hide it to avoid a double gap. */
+.poem-body br { display: none; }
 
 .poem-nav { margin-top: 3rem; font-size: 0.95rem; }
 .poem-nav a { text-decoration: none; }
