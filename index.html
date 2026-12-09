@@ -1,22 +1,35 @@
 ---
 layout: default
 ---
-{% assign poems = site.poems | sort: "date" | reverse %}
+{%- capture nl %}
+{% endcapture -%}
+{%- assign poems = site.poems | sort: "date" | reverse -%}
 
-<section class="intro">
-  <h1>{{ site.title }}</h1>
-  <p>{{ site.description }}</p>
-</section>
+<main class="page home">
+  <header>
+    <h1 class="home-title">{{ site.title }}</h1>
+    <p class="home-tagline">{{ site.description }} · {{ site.author }}</p>
+    <div class="accent-rule" aria-hidden="true"></div>
+  </header>
 
-{% if poems.size > 0 %}
-<ul class="poem-list">
-  {% for poem in poems %}
-  <li>
-    <a href="{{ poem.url | relative_url }}">{{ poem.title }}</a>
-    {% include date.html date=poem.date %}
-  </li>
-  {% endfor %}
-</ul>
-{% else %}
-<p class="empty">கவிதைகள் விரைவில்…</p>
-{% endif %}
+  {% if poems.size > 0 %}
+  <ul class="poem-list">
+    {% for poem in poems %}
+    {%- assign first = poem.content | split: "</p>" | first | replace: "<p>", "" | replace: "<br />", "" | strip | split: nl -%}
+    <li>
+      <a href="{{ poem.url | relative_url }}">
+        <span class="poem-list-date">{% include date.html date=poem.date %}</span>
+        <span class="poem-list-title">{{ poem.title }}</span>
+        <span class="poem-list-preview">{{ first[0] | strip }}{% if first[1] %}<br>{{ first[1] | strip }}{% endif %}…</span>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="empty">கவிதைகள் விரைவில்…</p>
+  {% endif %}
+
+  <footer class="home-footer">
+    {% include license.html %}
+  </footer>
+</main>

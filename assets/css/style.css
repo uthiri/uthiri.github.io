@@ -1,124 +1,201 @@
+/* ---------- Theme ---------- */
 :root {
-  --bg: #fbf8f3;
-  --text: #2b2622;
-  --muted: #74695f;
-  --accent: #9c3d2e;
-  --rule: #e6ded3;
-  --serif: "Noto Serif Tamil", Georgia, serif;
-  --sans: "Noto Sans Tamil", system-ui, sans-serif;
-  color-scheme: light dark;
+  --bg: #FCFCFA;
+  --surface: #FFFFFF;
+  --ink: #17171A;
+  --muted: #5E5E66;
+  --rule: #E4E4DE;
+  --accent: #2D46B9;
+  --serif: "Noto Serif Tamil", "Noto Serif", Georgia, serif;
+  --sans: "Noto Sans Tamil", "Noto Sans", system-ui, sans-serif;
+  --poem-size: 1.3125rem;
+  color-scheme: light;
 }
-
+html[data-theme="night"] {
+  --bg: #121316;
+  --surface: #1B1D22;
+  --ink: #E7E5DF;
+  --muted: #A09FA6;
+  --rule: #2A2C33;
+  --accent: #93A6FF;
+  color-scheme: dark;
+}
+/* Without JavaScript, follow the system setting. */
 @media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #1c1a18;
-    --text: #e8e2da;
-    --muted: #a39a90;
-    --accent: #e0937a;
-    --rule: #3a3531;
+  html:not([data-theme]) {
+    --bg: #121316;
+    --surface: #1B1D22;
+    --ink: #E7E5DF;
+    --muted: #A09FA6;
+    --rule: #2A2C33;
+    --accent: #93A6FF;
+    color-scheme: dark;
   }
 }
 
-* { box-sizing: border-box; }
+/* Poem text size: three steps, chosen by the reader. */
+html[data-size="s"] { --poem-size: 1.125rem; }
+html[data-size="l"] { --poem-size: 1.5rem; }
 
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html { -webkit-text-size-adjust: 100%; }
 body {
-  max-width: 38rem;
-  margin: 0 auto;
-  padding: 2.5rem 1.25rem 3rem;
-  background: var(--bg);
-  color: var(--text);
-  font-family: var(--sans);
-  font-size: 1.0625rem;
-  line-height: 1.8;
-  -webkit-text-size-adjust: 100%;
-}
-
-a {
-  color: var(--accent);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
-}
-
-/* Header */
-.site-header { margin-bottom: 3rem; }
-.site-title {
-  font-family: var(--serif);
-  font-weight: 600;
-  font-size: 1.25rem;
-  color: var(--text);
-  text-decoration: none;
-}
-
-/* Home */
-.intro { margin-bottom: 2.5rem; }
-.intro h1 {
   margin: 0;
-  font-family: var(--serif);
-  font-weight: 600;
-  font-size: 2.5rem;
-  line-height: 1.4;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  line-height: 1.7;
+  transition: background-color .25s, color .25s;
 }
-.intro p { margin: 0.25rem 0 0; color: var(--muted); }
+a { color: inherit; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+
+.page { max-width: 680px; margin: 0 auto; padding: 56px 32px 0; }
+.accent-rule { width: 48px; height: 2px; background: var(--accent); margin: 40px 0 48px; }
+
+.license { margin: 0; font-size: .875rem; line-height: 1.8; color: var(--muted); }
+
+/* ---------- Home ---------- */
+.home { min-height: 100vh; padding-top: 72px; display: flex; flex-direction: column; }
+.home-title { margin: 0; font-family: var(--serif); font-weight: 600; font-size: 3.5rem; line-height: 1.3; }
+.home-tagline { margin: 6px 0 0; font-size: .875rem; color: var(--muted); }
+.home .accent-rule { width: 40px; margin: 24px 0 16px; }
 
 .poem-list { list-style: none; margin: 0; padding: 0; }
-.poem-list li {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 1rem;
-  padding: 0.85rem 0;
-  border-bottom: 1px solid var(--rule);
-}
-.poem-list a {
-  font-family: var(--serif);
-  font-size: 1.15rem;
-  color: var(--text);
-  text-decoration: none;
-}
-.poem-list a:hover { color: var(--accent); }
-.poem-list time,
-.poem-date {
-  color: var(--muted);
-  font-size: 0.875rem;
-  white-space: nowrap;
-}
+.poem-list li { border-bottom: 1px solid var(--rule); }
+.poem-list a { display: flex; flex-direction: column; gap: 4px; padding: 20px 0; text-decoration: none; }
+.poem-list-date { font-size: .8125rem; color: var(--muted); }
+.poem-list-title { font-family: var(--serif); font-weight: 600; font-size: 1.5rem; line-height: 1.5; }
+.poem-list a:hover .poem-list-title { color: var(--accent); }
+.poem-list-preview { font-family: var(--serif); font-size: 1rem; line-height: 1.8; color: var(--muted); }
 .empty { color: var(--muted); }
+.home-footer { margin-top: auto; padding: 40px 0 32px; }
 
-/* Poem */
-.poem-title {
-  margin: 0;
-  font-family: var(--serif);
-  font-weight: 600;
-  font-size: 1.9rem;
-  line-height: 1.5;
+/* ---------- Poem: top bar and reading tools ---------- */
+.topbar { border-bottom: 1px solid var(--rule); }
+.topbar-inner { max-width: 1080px; margin: 0 auto; padding: 12px 32px; display: flex; align-items: center; gap: 16px; }
+.wordmark { font-family: var(--serif); font-weight: 600; font-size: 1.375rem; text-decoration: none; }
+.back-icon { display: none; color: var(--ink); }
+
+.reader-tools { margin-left: auto; display: flex; align-items: center; gap: 4px; }
+.tool {
+  width: 44px; height: 44px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 0; border-radius: 10px; background: transparent;
 }
-.poem-date { margin: 0.25rem 0 2.25rem; }
+.tool:hover { background: var(--rule); }
+.tool:disabled { opacity: .35; cursor: default; background: transparent; }
+.size-sm { font-size: .875rem; }
+.size-lg { font-size: 1.3125rem; }
+.tool-divider { width: 1px; height: 20px; margin: 0 6px; background: var(--rule); }
+.tool-share { display: none; }
 
+.icon-sun { display: none; }
+html[data-theme="night"] .icon-sun { display: block; }
+html[data-theme="night"] .icon-moon { display: none; }
+
+/* The tools need JavaScript; hide them without it. */
+html:not([data-theme]) .reader-tools,
+html:not([data-theme]) .poem-actions { display: none; }
+
+/* ---------- Poem: heading ---------- */
+.back-link {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px;
+  font-size: .875rem; color: var(--muted); text-decoration: none;
+}
+.back-link:hover { color: var(--ink); }
+.poem-date { margin: 32px 0 0; font-size: .875rem; color: var(--muted); }
+.poem-title { margin: 6px 0 0; font-family: var(--serif); font-weight: 600; font-size: 3.5rem; line-height: 1.3; }
+.poem-meta { margin: 10px 0 0; font-size: .875rem; color: var(--muted); }
+
+/* ---------- Poem: body ---------- */
 .poem-body {
   font-family: var(--serif);
-  font-size: 1.2rem;
-  line-height: 2;
+  font-size: var(--poem-size);
+  line-height: 1.95;
+  transition: font-size .2s;
 }
-/* Keep the poem's own line breaks: each line in the Markdown file stays a line. */
-.poem-body p {
-  margin: 0 0 1.6em;
-  white-space: pre-line;
-}
-/* Lines ending in two spaces also produce a <br>; pre-line already breaks there,
-   so hide it to avoid a double gap. */
-.poem-body br { display: none; }
+.poem-body p { margin: 0 0 1.6em; }
+.poem-body > :last-child { margin-bottom: 0; }
+/* Hanging indent: when a long line wraps, the rest is indented so it
+   reads as the same line, not a new one. */
+.ln { display: block; padding-left: 1.5em; text-indent: -1.5em; }
+.poem-body .signature { margin-top: .4em; font-size: .8em; color: var(--muted); }
 
-.poem-nav { margin-top: 3rem; font-size: 0.95rem; }
-.poem-nav a { text-decoration: none; }
-
-/* Footer */
-.site-footer {
-  margin-top: 4rem;
-  padding-top: 1.25rem;
+/* ---------- Poem: end ---------- */
+.poem-end {
+  margin-top: 72px; padding-top: 32px;
   border-top: 1px solid var(--rule);
-  color: var(--muted);
-  font-size: 0.85rem;
-  line-height: 1.7;
+  display: flex; flex-direction: column; gap: 24px;
 }
-.site-footer p { margin: 0.2rem 0; }
-.site-footer a { color: inherit; }
+.poem-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.pill {
+  min-height: 44px; padding: 0 18px;
+  display: inline-flex; align-items: center; gap: 8px;
+  border: 1px solid var(--rule); border-radius: 999px; background: transparent;
+  font-size: .9375rem;
+}
+.pill:hover { border-color: var(--muted); }
+
+.poem-nav { margin-top: 56px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.poem-nav-card {
+  display: flex; flex-direction: column; gap: 4px;
+  padding: 18px 20px; border: 1px solid var(--rule); border-radius: 14px;
+  text-decoration: none;
+}
+.poem-nav-card:hover { border-color: var(--muted); }
+.poem-nav-card.next { grid-column: 2; align-items: flex-end; text-align: right; }
+.poem-nav-label { font-size: .8125rem; color: var(--muted); }
+.poem-nav-title { font-family: var(--serif); font-size: 1.125rem; }
+
+.site-footer { margin-top: 96px; border-top: 1px solid var(--rule); }
+.site-footer-inner {
+  max-width: 680px; margin: 0 auto; padding: 28px 32px 48px;
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+  font-size: .875rem; color: var(--muted);
+}
+.wordmark-sm { font-family: var(--serif); font-weight: 600; color: var(--ink); text-decoration: none; }
+
+/* ---------- Phone ---------- */
+@media (max-width: 640px) {
+  :root { --poem-size: 1.125rem; }
+  html[data-size="s"] { --poem-size: 1rem; }
+  html[data-size="l"] { --poem-size: 1.3125rem; }
+
+  .page { padding: 28px 24px 0; }
+
+  .home { padding-top: 40px; }
+  .home-title { font-size: 2.75rem; }
+
+  .topbar-inner { padding: 6px 8px; gap: 2px; }
+  .back-icon { display: inline-flex; width: 44px; height: 44px; align-items: center; justify-content: center; }
+  .wordmark { font-size: 1.125rem; }
+  .back-link { display: none; }
+
+  .poem-date { margin-top: 0; font-size: .8125rem; }
+  .poem-title { margin-top: 4px; font-size: 2.25rem; line-height: 1.35; }
+  .poem-meta { margin-top: 6px; font-size: .8125rem; }
+  .accent-rule { width: 40px; margin: 28px 0 32px; }
+  .poem-body p { margin-bottom: 1.5em; }
+  .ln { padding-left: 1.4em; text-indent: -1.4em; }
+  .poem-end { margin-top: 48px; padding-top: 24px; }
+  .poem-nav-title { font-size: 1rem; }
+
+  /* Reading tools float at the bottom, within thumb reach. */
+  .reader-tools {
+    position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 10;
+    margin: 0; gap: 2px; padding: 4px;
+    background: var(--surface); border: 1px solid var(--rule); border-radius: 999px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .10);
+  }
+  .tool { width: 48px; border-radius: 999px; }
+  .tool-divider { margin: 0 4px; }
+  .tool-share:not([hidden]) { display: inline-flex; }
+
+  .site-footer { margin-top: 64px; }
+  .site-footer-inner { padding: 24px 24px 112px; } /* room for the floating tools */
+}

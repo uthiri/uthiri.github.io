@@ -18,9 +18,15 @@ date: 2026-12-09
 இரண்டாம் வரி
 
 புதிய பத்தி
+
+- உங்கள் பெயர்
 ```
 
-Put each line of the poem on its own line, and leave a blank line between stanzas. You don't need trailing spaces or `<br>`. Line breaks are kept as written. Poems appear on the home page newest first, sorted by `date`.
+Put each line of the poem on its own line, and leave a blank line between stanzas. Line breaks are kept as written, with or without two spaces at the end of a line. On a phone, a line too long for the screen wraps with an indent, so it still reads as one line.
+
+To sign a poem, end it with a line of its own that starts with a dash, like `- உங்கள் பெயர்` above. It's shown smaller, as the signature.
+
+The home page lists poems newest first, sorted by `date`, with each poem's first two lines.
 
 ## GitHub Pages
 
@@ -35,7 +41,7 @@ The site title, description and author name are set in `_config.yml`.
 
 ## உரிமம் / License
 
-© 2026 Kalyanakannan
+© 2026 கல்யாணகண்ணன் படிவாசு
 
 இக்கவிதைகள் [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/) உரிமத்தின் கீழ் வெளியிடப்படுகின்றன: பெயர் குறிப்பிட்டு, வணிக நோக்கமின்றி, மாற்றமின்றிப் பகிரலாம்.
 
